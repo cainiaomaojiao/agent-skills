@@ -6,8 +6,8 @@
     "name": "菜鸟妈妈姐",
     "url": "https://github.com/cainiaomaojiao"
   },
-  "homepage": "https://github.com/cainiaomaojiao/claude-skills",
-  "repository": "https://github.com/cainiaomaojiao/claude-skills",
+  "homepage": "https://github.com/cainiaomaojiao/agent-skills",
+  "repository": "https://github.com/cainiaomaojiao/agent-skills",
   "license": "MIT",
   "skills": "./skills"
 }

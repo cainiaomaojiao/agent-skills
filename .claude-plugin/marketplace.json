@@ -1,5 +1,5 @@
 {
-  "name": "claude-skills",
+  "name": "agent-skills",
   "owner": {
     "name": "菜鸟妈妈姐",
     "url": "https://github.com/cainiaomaojiao"
@@ -7,7 +7,7 @@
   "metadata": {
     "description": "菜鸟妈妈姐的 AI agent skills 合集：旁白配音 + 字幕对齐（narration-subtitle-sync）",
     "version": "0.1.0",
-    "repository": "https://github.com/cainiaomaojiao/claude-skills"
+    "repository": "https://github.com/cainiaomaojiao/agent-skills"
   },
   "plugins": [
     {

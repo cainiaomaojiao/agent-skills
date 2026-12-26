@@ -6,7 +6,7 @@ compatibility: Windows/macOS/Linux；Python 3.10+；ffmpeg。克隆路径需已�
 metadata:
   author: 菜鸟妈妈姐
   version: "0.1.0"
-  repository: https://github.com/cainiaomaojiao/claude-skills
+  repository: https://github.com/cainiaomaojiao/agent-skills
 ---
 
 # 旁白配音 + 字幕对齐（narration-subtitle-sync）

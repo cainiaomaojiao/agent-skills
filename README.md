@@ -1,4 +1,4 @@
-# 菜鸟妈妈姐的 Claude Skills
+# 菜鸟妈妈姐的 Agent Skills
 
 给 AI agent（Claude Code 等）用的开源 skills 合集，作者 **菜鸟妈妈姐** · [github.com/cainiaomaojiao](https://github.com/cainiaomaojiao)。
 
@@ -15,7 +15,7 @@
 ## 目录结构
 
 ```
-claude-skills/
+agent-skills/
 ├── README.md                        # 你正在看的
 ├── LICENSE                          # MIT
 ├── .claude-plugin/
@@ -46,43 +46,43 @@ claude-skills/
 
 ```bash
 # 装全部 skill
-npx skills add cainiaomaojiao/claude-skills --all
+npx skills add cainiaomaojiao/agent-skills --all
 
 # 只装这一个
-npx skills add cainiaomaojiao/claude-skills --skill narration-subtitle-sync
+npx skills add cainiaomaojiao/agent-skills --skill narration-subtitle-sync
 
 # 看仓库里有哪些 skill
-npx skills add cainiaomaojiao/claude-skills --list
+npx skills add cainiaomaojiao/agent-skills --list
 ```
 
 > 在 agent 会话里跑（非交互）时，可能只装到通用的 `.agents/skills/`，Claude Code 不读那里——加 `-a claude-code`：
-> `npx skills add cainiaomaojiao/claude-skills --skill narration-subtitle-sync -a claude-code`
+> `npx skills add cainiaomaojiao/agent-skills --skill narration-subtitle-sync -a claude-code`
 
 ### 方式 2：Claude Code 插件（未验证）
 
 ```bash
 # 在 Claude Code 里
-/plugin marketplace add cainiaomaojiao/claude-skills
-/plugin install cainiaomaojiao-skills@claude-skills
+/plugin marketplace add cainiaomaojiao/agent-skills
+/plugin install cainiaomaojiao-skills@agent-skills
 ```
 
 非交互环境（web / CI 等没有 `/plugin` 的地方）等价命令：
 
 ```bash
-claude plugin marketplace add cainiaomaojiao/claude-skills
-claude plugin install cainiaomaojiao-skills@claude-skills
+claude plugin marketplace add cainiaomaojiao/agent-skills
+claude plugin install cainiaomaojiao-skills@agent-skills
 ```
 
 ### 方式 3：git clone 后复制（已实测）
 
 ```bash
-git clone https://github.com/cainiaomaojiao/claude-skills.git
+git clone https://github.com/cainiaomaojiao/agent-skills.git
 
 # macOS / Linux
-cp -r claude-skills/skills/narration-subtitle-sync ~/.claude/skills/
+cp -r agent-skills/skills/narration-subtitle-sync ~/.claude/skills/
 
 # Windows（PowerShell）
-xcopy claude-skills\skills\narration-subtitle-sync "%USERPROFILE%\.claude\skills\narration-subtitle-sync" /E /I
+xcopy agent-skills\skills\narration-subtitle-sync "%USERPROFILE%\.claude\skills\narration-subtitle-sync" /E /I
 ```
 
 装完重启 / 新开一个 Claude Code 会话就能触发。
