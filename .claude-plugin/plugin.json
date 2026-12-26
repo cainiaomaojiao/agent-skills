@@ -1,0 +1,13 @@
+{
+  "name": "cainiaomaojiao-skills",
+  "description": "旁白配音 + 字幕对齐：一行一句稿 → 逐句旁白（克隆声音 / edge-tts）→ timing.json → SRT/ASS → ffmpeg 烧字幕；真人整段录音走 whisper 出同一份时间轴。",
+  "version": "0.1.0",
+  "author": {
+    "name": "菜鸟妈妈姐",
+    "url": "https://github.com/cainiaomaojiao"
+  },
+  "homepage": "https://github.com/cainiaomaojiao/claude-skills",
+  "repository": "https://github.com/cainiaomaojiao/claude-skills",
+  "license": "MIT",
+  "skills": "./skills"
+}

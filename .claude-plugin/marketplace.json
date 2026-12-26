@@ -1,0 +1,19 @@
+{
+  "name": "claude-skills",
+  "owner": {
+    "name": "菜鸟妈妈姐",
+    "url": "https://github.com/cainiaomaojiao"
+  },
+  "metadata": {
+    "description": "菜鸟妈妈姐的 AI agent skills 合集：旁白配音 + 字幕对齐（narration-subtitle-sync）",
+    "version": "0.1.0",
+    "repository": "https://github.com/cainiaomaojiao/claude-skills"
+  },
+  "plugins": [
+    {
+      "name": "cainiaomaojiao-skills",
+      "description": "旁白配音 + 字幕对齐：一行一句稿 → 逐句旁白（克隆声音 / edge-tts）→ timing.json → SRT/ASS → ffmpeg 烧字幕；真人整段录音走 whisper 出同一份时间轴。",
+      "source": "./"
+    }
+  ]
+}
