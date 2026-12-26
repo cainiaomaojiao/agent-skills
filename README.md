@@ -60,11 +60,13 @@ agent-skills/
 
 ## 安装
 
-任选一种。**方式 3 在本机实测过**（skill 已这样装好并用过）；1 / 2 / 4 按 Claude Code 插件与 skills 规范写的，**未验证**。
+任选一种。**方式 1、方式 3 已实测**；方式 2、4 按 Claude Code 插件与 skills 规范写的，**未验证**。
 
 本仓库所有 skill 都用同一套安装方式：把 `skills/<name>/` 整个文件夹复制到 `~/.claude/skills/`（Claude Code）或 `~/.dsh/skills/`（DeepSeek Harness）；DSH 也支持项目级 `.dsh/skills/`。下面的例子用 `narration-subtitle-sync`，要装 `video-style-library` 时把文件夹名换成 `video-style-library` 即可。
 
-### 方式 1：npx skills（一条命令，未验证）
+### 方式 1：npx skills（一条命令，已实测）
+
+> 实测环境：Windows，`skills` CLI 1.12.2（2026-12-26）。`--list`、`--skill video-style-library -a claude-code -y`、`--all -y` 均成功。
 
 ```bash
 # 装全部 skill
@@ -80,8 +82,8 @@ npx skills add cainiaomaojiao/agent-skills --skill video-style-library
 npx skills add cainiaomaojiao/agent-skills --list
 ```
 
-> 在 agent 会话里跑（非交互）时，可能只装到通用的 `.agents/skills/`，Claude Code 不读那里——加 `-a claude-code`：
-> `npx skills add cainiaomaojiao/agent-skills --skill narration-subtitle-sync -a claude-code`
+> 在 agent 会话里跑（非交互）时，加 `-y`；只装到 Claude Code 就再加 `-a claude-code`：
+> `npx skills add cainiaomaojiao/agent-skills --skill video-style-library -a claude-code -y`
 
 ### 方式 2：Claude Code 插件（未验证）
 
@@ -172,7 +174,8 @@ GitHub 页面 → **Code → Download ZIP** → 解压 → 把 `skills/<skill-na
 - 已验证（`video-style-library`，Windows）：`rea-video decompose` 轻量参数在 44 秒国风动态漫上跑通并产出报告/关键帧；看图手工提画风六维并写卡；ffmpeg 生成 3–5 秒 GIF + 封面；`init_library.py` + `build_library.py` 生成离线 `index.html` 并做数据/资源校验；离线页面用 Playwright 无头浏览器实测通过：搜索过滤、打开卡片、复制提示词、Esc 关闭，且无控制台报错。
 - 未验证（`video-style-library`）：rea-video 的 VLM / 逐镜 review 全流程、macOS / Linux、普通桌面 Windows（无沙箱）安装运行。
 - 部分验证：`--device cuda`（6GB 显存克隆长句会 GPU lost，推荐 `--device cpu`）；`--gap` 非默认值。
-- 未验证：`npx skills` / `/plugin marketplace` 安装方式；macOS / Linux 实跑。
+- 已验证（安装）：`npx skills`（v1.12.2，Windows）的 `--list`、`--skill <name> -a claude-code -y`、`--all -y`；两个 skill 已可在 skills.sh 查到（https://skills.sh/cainiaomaojiao/agent-skills）。安全审计：Agent Trust Hub / Socket 通过，Snyk 给两个 skill 标了 MEDIUM 提示（外部依赖 / 参考视频内容的间接提示注入风险，见各自 skills.sh 页面）。
+- 未验证：Claude Code 插件 `/plugin marketplace` / `claude plugin` 安装方式；macOS / Linux 实跑。
 
 ## Contributing
 
